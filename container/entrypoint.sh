@@ -11,6 +11,12 @@
 
 set -e
 
+# Register mnemon hooks into /home/node/.claude/settings.json. Idempotent —
+# mnemon setup merges with existing hooks (PreCompact, PreToolUse) rather than
+# overwriting. Output routed to stderr so the stdin handshake below isn't
+# polluted.
+mnemon setup --target claude-code --yes --global >/dev/stderr 2>&1
+
 cat > /tmp/input.json
 
 exec bun run /app/src/index.ts < /tmp/input.json
